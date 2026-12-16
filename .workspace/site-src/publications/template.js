@@ -26,11 +26,13 @@ export function renderPublicationPage({ site, publication }) {
   const highlights = detail.highlights.map((item) =>
     `<div><dt>${escapeHtml(item.label)}</dt><dd class="highlight-value">${escapeHtml(item.value)}</dd><dd class="highlight-context">${escapeHtml(item.context)}</dd></div>`
   ).join("\n        ")
-  const benchmarkRows = detail.benchmarkRows.map((row) =>
+  const tableRows = (rows) => rows.map((row) =>
     `<tr${row.ours ? ' class="our-result"' : ""}><th scope="row">${escapeHtml(row.method)}</th>${row.values.map((value) => `<td>${row.ours ? `<strong>${escapeHtml(value)}</strong>` : escapeHtml(value)}</td>`).join("")}</tr>`
   ).join("\n              ")
   const paragraphs = (items) => items.map((text) => `<p>${escapeHtml(text)}</p>`).join("\n          ")
   const contact = site.socialLinks.find((link) => link.label === "Email")
+  const supplement = publication.links.find((link) => link.label === "supplement")
+  const supplementPath = `../../${escapeHtml(supplement.href)}`
 
   return renderDocument({
     head: `<meta charset="utf-8">
@@ -127,7 +129,7 @@ export function renderPublicationPage({ site, publication }) {
             <tr><th scope="col">Method</th><th scope="col">PDA-PSNR ↑</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th></tr>
           </thead>
           <tbody>
-              ${benchmarkRows}
+              ${tableRows(detail.benchmarkRows)}
           </tbody>
         </table>
       </div>
@@ -167,13 +169,36 @@ export function renderPublicationPage({ site, publication }) {
       </article>
     </section>
 
-    <section class="project-section" aria-labelledby="scope-heading">
-      <h2 class="title is-3" id="scope-heading">Scope and next steps</h2>
+    <section class="project-section" id="fitting" aria-labelledby="fitting-heading">
+      <h2 class="title is-3" id="fitting-heading">Cosine modulation and fitting time</h2>
       <div class="section-copy">
-          ${paragraphs(detail.scope)}
+        <p>${escapeHtml(detail.modulation)}</p>
+        <p>${escapeHtml(detail.timing)}</p>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Results with a 30-second fitting budget">
+        <table class="benchmark-table timing-table">
+          <caption>100 bits with a 30-second fitting budget</caption>
+          <thead>
+            <tr><th scope="col">Method</th><th scope="col">Fit (s)</th><th scope="col">PSNR (dB)</th><th scope="col">Bit errors</th></tr>
+          </thead>
+          <tbody>
+              ${tableRows(detail.timeBudgetRows)}
+          </tbody>
+        </table>
+      </div>
+      <p class="figure-note">Mean fitting time and simulated focal-plane PSNR over 10 CLIC and 10 DIV2K holograms. We counted bit errors after reload. The 200-source benchmark used the original GS implementation. <a href="${supplementPath}#page=12">Supplement 1, Tables S17–S19</a>.</p>
+      <div class="section-copy">
+        <p>${escapeHtml(detail.latency)}</p>
+      </div>
+    </section>
+
+    <section class="project-section" id="recovery" aria-labelledby="recovery-heading">
+      <h2 class="title is-3" id="recovery-heading">Message recovery and keyless detection</h2>
+      <div class="section-copy">
+          ${paragraphs(detail.recovery)}
       </div>
       <div class="project-resources">
-        <p>${escapeHtml(detail.releaseNote)}</p>
+        <p><a href="${supplementPath}#page=7">Recovery and detection protocols</a> · <a href="${supplementPath}#page=11">Results by dataset</a></p>
         ${contact ? `<p>Questions about this work? <a href="${escapeHtml(contact.href)}">Contact Jin-Hyeong Park</a>.</p>` : ""}
       </div>
     </section>${detail.bibtex ? `

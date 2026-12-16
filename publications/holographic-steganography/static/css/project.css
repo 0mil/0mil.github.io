@@ -452,6 +452,20 @@ figcaption {
   .table-hint {
     display: block;
   }
+
+  .timing-table {
+    min-width: 0;
+    font-size: 0.8rem;
+  }
+
+  .timing-table :is(th, td) {
+    padding: 0.7rem 0.3rem;
+  }
+
+  .timing-table thead th,
+  .timing-table tbody th:first-child {
+    white-space: normal;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

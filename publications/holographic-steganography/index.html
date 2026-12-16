@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Hiding information in double-phase holograms with keyed Gabor Splatting representations while preserving holographic reconstruction quality.">
+  <meta name="description" content="We embed messages in the parameters of a fitted double-phase hologram and recover them from the saved representation with a shared key.">
   <title>Double-Phase Hologram Steganography using Keyed Gabor Splatting Representations</title>
   <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,11 +39,11 @@
 
   <main class="project-main">
     <section class="teaser has-text-centered" aria-label="Research overview">
-      <p class="project-summary">An explicit hologram representation that carries hidden information while preserving the quality of the reconstructed image.</p>
+      <p class="project-summary">A fitted hologram can carry a new message without refitting. The receiver reads the bits from the saved Gabor parameters using a shared key.</p>
       <dl class="research-highlights" aria-label="Key findings">
-        <div><dt>Reconstruction PSNR vs. RoSteALS</dt><dd class="highlight-value">+2.23 dB</dd><dd class="highlight-context">100-bit payload · 200 sources</dd></div>
-        <div><dt>Evaluated payload range</dt><dd class="highlight-value">25–1,000 bits</dd><dd class="highlight-context">Embedding error below fitting error</dd></div>
-        <div><dt>Payloads recovered exactly</dt><dd class="highlight-value">4,500 / 4,500</dd><dd class="highlight-context">After saving and reloading</dd></div>
+        <div><dt>Reconstruction PSNR vs. RoSteALS</dt><dd class="highlight-value">+2.23 dB</dd><dd class="highlight-context">100 bits · 200 holograms</dd></div>
+        <div><dt>Optimized GS vs. GaussianImage</dt><dd class="highlight-value">+4.97 dB</dd><dd class="highlight-context">30 s of fitting · 20 holograms · 100 bits</dd></div>
+        <div><dt>Messages recovered after reload</dt><dd class="highlight-value">4,500 / 4,500</dd><dd class="highlight-context">25–1,000 bits · three keys</dd></div>
       </dl>
       <figure>
         <div class="comparison-scroll" tabindex="0" role="region" aria-label="Reconstruction comparison; scroll horizontally to see all methods">
@@ -62,15 +62,15 @@
         </div>
         <p class="mobile-comparison-note">Reference and Ours. <a href="./static/images/comparison.png">View all methods</a>.</p>
         <p class="scroll-hint">Scroll horizontally to compare all methods.</p>
-        <figcaption>An illustrative 100-bit comparison. Diagonal panels show the reconstructed image and stored phase; insets enlarge the same 40 × 40 image crop. The upper annotations are reconstruction PSNR / SSIM / LPIPS; lower annotations are aligned phase PSNR / SSIM.</figcaption>
+        <figcaption>A 100-bit example from CLIC (IMG_1115). Each diagonal split shows the reconstruction above and the stored phase below. The insets magnify the same 40 × 40 region around the decimal point. GaussianImage and Gabor Splatting each use 16,000 primitives per component.</figcaption>
       </figure>
     </section>
 
     <section class="project-section" id="overview" aria-labelledby="overview-heading">
       <h2 class="title is-3" id="overview-heading">Information hiding in holographic content</h2>
       <div class="section-copy">
-          <p>Computer-generated holograms are the content of emerging holographic displays, yet remain largely unexplored as steganographic carriers. Their phase patterns must form the intended image after optical propagation, so information hiding must account for reconstruction quality as well as phase fidelity.</p>
-          <p>We embed bits in the parameters of a saved explicit representation, after the hologram has been generated. A double-phase hologram is separated into its two checkerboard components and fitted with oscillatory 2D Gabor primitives. The resulting state supports both holographic reconstruction and keyed payload recovery, allowing hidden information to travel with represented holographic content.</p>
+          <p>A double-phase hologram (DPH) encodes an image in two interleaved phase maps. A small change to the phase can alter the image that appears when light propagates through the display. Which parameters can carry a message while keeping that image close to the original?</p>
+          <p>We fit an existing hologram with Gabor Splatting (GS) and use its parameters as the carrier. The same saved fit serves two purposes. A display renders the phase maps to reconstruct the scene, while a decoder reads the message directly from the parameters.</p>
       </div>
     </section>
 
@@ -82,12 +82,12 @@
                alt="Pipeline: unpack the checkerboard hologram, fit two Gabor states, select a carrier by optical sensitivity, and use keyed QIM for embedding and recovery.">
         </a>
         <div class="method-copy">
-          <p>The pipeline separates representation fitting, optical sensitivity analysis, and keyed embedding. Sensitivity analysis is performed once per display setting; the fitted state is then modified for each payload.</p>
+          <p>We select a carrier once per display setting. Each new hologram needs one fit, which we can reuse for different messages and keys.</p>
           <ol class="method-steps">
-              <li><strong>Fit the phase components.</strong> Unpack the checkerboard and fit each component with 2D Gabor primitives. A circular loss respects phase periodicity, and the fitted output is wrapped modulo 2π.</li>
-              <li><strong>Select a carrier optically.</strong> Perturb parameter families independently and measure the reconstructed image. This identifies effective log amplitude in the high-value component as the embedding carrier.</li>
-              <li><strong>Embed with a shared key.</strong> Keyed Quantization Index Modulation (QIM) encodes each bit by the parity of a quantized amplitude index. The low-value component remains unchanged.</li>
-              <li><strong>Recover from the saved state.</strong> The shared key regenerates carrier selection, ordering, and dithers from primitive identities. Decoding uses the saved parameters rather than the rendered phase or an optical capture.</li>
+              <li><strong>Fit the two phase maps.</strong> Separate the high- and low-value checkerboard samples. Fit each map with localized, cosine-modulated Gaussians using a loss that treats phases separated by 2π as equivalent.</li>
+              <li><strong>Measure optical sensitivity.</strong> Perturb one parameter family at a time. A 2% increase in wave amplitude gave 63.06 dB focal-plane PSNR relative to the unmodified fit, compared with 59.85 dB for a 2% increase in anisotropy.</li>
+              <li><strong>Embed one bit per selected primitive.</strong> Keyed quantization index modulation (QIM) moves the effective log amplitude of a high-value primitive to the nearest even or odd index. Scaling its active wave coefficients together preserves the spatial pattern.</li>
+              <li><strong>Read the saved state.</strong> The key and stable primitive identifiers reproduce the carrier selection, bit order and quantization offsets. The decoder reads each bit from the parity of its index.</li>
           </ol>
         </div>
       </div>
@@ -96,7 +96,7 @@
     <section class="project-section" id="results" aria-labelledby="results-heading">
       <h2 class="title is-3" id="results-heading">Reconstruction quality at a fixed payload</h2>
       <div class="section-copy">
-        <p>The fixed 100-bit benchmark uses one centered 512 × 512 patch from each of 200 sources: 100 CLIC 2020 and 100 DIV2K images. Each patch is reinserted into its full hologram before propagation, and the focused reconstruction is compared with the clean hologram’s reconstruction.</p>
+        <p>We embedded 100 bits in a centered 512 × 512 patch, placed the patch back into the full hologram and simulated propagation to the +2.5 mm focal plane. We compared the same region with the reconstruction of the original hologram. We selected the carrier on 50 DIV2K images, then fixed the settings before evaluating 50 more DIV2K and 100 CLIC images.</p>
       </div>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Quantitative results; scroll horizontally for all metrics">
         <table class="benchmark-table">
@@ -114,49 +114,74 @@
         </table>
       </div>
       <p class="table-hint">Scroll horizontally to see all reconstruction metrics.</p>
-      <p class="figure-note">PDA-PSNR measures aligned phase fidelity; PSNR, SSIM, and LPIPS-Alex measure holographic reconstruction quality. PSNR values are in dB. Higher is better except for LPIPS.</p>
+      <p class="figure-note">PDA-PSNR measures aligned phase fidelity. PSNR, SSIM and LPIPS-Alex measure simulated reconstruction quality. Both PSNR columns are in dB. Arrows mark the preferred direction.</p>
       <div class="section-copy benchmark-discussion">
-        <p>Gabor Splatting achieves the highest mean reconstruction PSNR and lowest LPIPS among the evaluated methods. Its PSNR gain over RoSteALS is 2.23 dB (95% CI: 1.98–2.49 dB), with higher PSNR on 173 of 200 sources. Their mean SSIM differs by only 0.001.</p>
-        <p>Gabor Splatting uses 16k primitives per component and 384k stored parameters per patch. GaussianImage-16k uses 256k parameters; GaussianImage-24k matches the 384k parameter budget. At equal stored parameter count, our reconstruction PSNR is 5.44 dB higher. The comparison matches parameters, not runtime.</p>
+        <p>GS exceeded RoSteALS in reconstruction PSNR on 173 of 200 sources, with a mean gain of 2.23 dB (95% CI 1.98–2.49). On the 150 validation sources alone, the gain was 2.07 dB (95% CI 1.76–2.38). Mean SSIM differed by just 0.001, too little to establish a visible advantage.</p>
+        <p>GS-16k and GaussianImage-24k each store 384,000 parameters per patch. At that budget, GS gained 5.44 dB in reconstruction PSNR. GaussianImage-16k stores 256,000 parameters.</p>
       </div>
 
       <article class="result-block" aria-labelledby="payload-heading">
         <div class="result-copy">
-          <h3 class="title is-4" id="payload-heading">How much distortion does embedding add?</h3>
-          <p>Across 25–1,000 bits, embedding distortion remains below representation fitting error. On 100 CLIC sources, the end-to-end reconstruction PSNR changes by less than 0.001 dB over this range. Improving the representation is therefore the larger opportunity for improving image quality.</p>
+          <h3 class="title is-4" id="payload-heading">How much error does the message add?</h3>
+          <p>On 100 CLIC images, the mean PSNR between GS reconstructions before and after embedding was 75.27 dB at 100 bits. Across 25–1,000 bits, mean end-to-end PSNR varied by less than 0.001 dB. Most of the reconstruction error came from fitting the hologram.</p>
         </div>
         <figure>
           <a class="figure-link" href="./static/images/payload-distortion.png" aria-label="View full-size payload distortion plot">
             <img src="./static/images/payload-distortion.png" width="929" height="759" loading="lazy"
                  alt="Across 25 to 1,000 bits, embedding-only reconstruction PSNR decreases while end-to-end reconstruction PSNR stays nearly constant. Gabor Splatting has higher end-to-end fidelity than GaussianImage.">
           </a>
-          <figcaption>Payload study on 100 CLIC sources. Top: reconstruction fidelity before vs. after embedding. Bottom: original-hologram vs. stego reconstruction fidelity, including fitting error. Shading shows source-level 95% intervals.</figcaption>
+          <figcaption>The upper plot isolates the effect of embedding. The lower plot includes fitting error by comparing each result with the original hologram’s reconstruction. Shading shows 95% intervals across sources.</figcaption>
         </figure>
       </article>
 
       <article class="result-block" aria-labelledby="hardware-heading">
         <div class="result-copy">
-          <h3 class="title is-4" id="hardware-heading">Optical validation</h3>
-          <p>Physical display captures show comparable scene structure and local detail before and after 100-bit embedding under identical settings. This complements the simulated propagation benchmark with an optical check of the reconstructed content.</p>
+          <h3 class="title is-4" id="hardware-heading">What changes on a physical display?</h3>
+          <p>A LASOS MCS4 laser illuminated a Jasper JD7714 spatial light modulator. A lensless Point Grey sensor recorded the reconstruction through a 4f pinhole filter. We kept the sensor position and camera settings fixed, with a 67 ms exposure for both photographs.</p>
         </div>
         <figure>
           <a class="figure-link" href="./static/images/hardware.png" aria-label="View full-size optical captures">
             <img src="./static/images/hardware.png" width="975" height="594" loading="lazy"
                  alt="Optical captures before and after embedding 100 bits, showing comparable scene structure and local detail.">
           </a>
-          <figcaption>Before and after embedding, with matched crops indicated by color. Payload recovery is from the saved representation and shared key.</figcaption>
+          <figcaption>This single-scene comparison shows similar detail in the price digits and the texture below the sign before and after embedding 100 bits. The colored boxes mark the enlarged regions.</figcaption>
         </figure>
       </article>
     </section>
 
-    <section class="project-section" aria-labelledby="scope-heading">
-      <h2 class="title is-3" id="scope-heading">Scope and next steps</h2>
+    <section class="project-section" id="fitting" aria-labelledby="fitting-heading">
+      <h2 class="title is-3" id="fitting-heading">Cosine modulation and fitting time</h2>
       <div class="section-copy">
-          <p>The experiments cover single-plane holograms. Extending the method to multiple depths requires preserving reconstruction quality at every plane. The current Gabor implementation is also substantially slower than GaussianImage.</p>
-          <p>The saved-state decoder recovers all 4,500 tested payloads after save and reload. Supplementary experiments also test primitive reordering, reduced-precision storage, and keyless detection. These evaluations apply to the tested protocols and classifiers.</p>
+        <p>We fitted 30 holograms twice from the same initialization, with 10,000 updates per component. Enabling cosine modulation improved simulated focal-plane PSNR before embedding on all 30 holograms, by 2.235 dB on average (95% CI 1.98–2.49).</p>
+        <p>At 10,000 updates per component, CUDA-optimized GS took 41.56 s per patch on average, compared with 27.42 s for GaussianImage on an RTX 5090. In a separate test with 30 s per hologram, optimized GS gained 4.97 dB on average (95% CI 3.84–5.97) and yielded higher PSNR on 19 of 20 holograms.</p>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Results with a 30-second fitting budget">
+        <table class="benchmark-table timing-table">
+          <caption>100 bits with a 30-second fitting budget</caption>
+          <thead>
+            <tr><th scope="col">Method</th><th scope="col">Fit (s)</th><th scope="col">PSNR (dB)</th><th scope="col">Bit errors</th></tr>
+          </thead>
+          <tbody>
+              <tr class="our-result"><th scope="row">Optimized GS</th><td><strong>30.003</strong></td><td><strong>43.681</strong></td><td><strong>0 / 2,000</strong></td></tr>
+              <tr><th scope="row">GaussianImage</th><td>30.002</td><td>38.709</td><td>0 / 2,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="figure-note">Mean fitting time and simulated focal-plane PSNR over 10 CLIC and 10 DIV2K holograms. We counted bit errors after reload. The 200-source benchmark used the original GS implementation. <a href="../../files/holographic-steganography-supplement.pdf#page=12">Supplement 1, Tables S17–S19</a>.</p>
+      <div class="section-copy">
+        <p>Once the GS fit was in memory, encoding and decoding 100 bits took 8.52 ms and 8.45 ms on the CPU, excluding file access. RoSteALS uses a pretrained model and requires no per-hologram fitting.</p>
+      </div>
+    </section>
+
+    <section class="project-section" id="recovery" aria-labelledby="recovery-heading">
+      <h2 class="title is-3" id="recovery-heading">Message recovery and keyless detection</h2>
+      <div class="section-copy">
+          <p>GS and GaussianImage each recovered all 4,500 messages after saving and reloading the fitted parameters. In the 100-bit benchmark, INRSteg recovered every message and RoSteALS made one error in 20,000 bits. Both of these baselines decode the stored phase, so the methods use different inputs for recovery.</p>
+          <p>Recovery remained exact after reordering primitives and in a separate FP16 storage test that rounded position, scale and rotation before assigning identifiers. On 20 sources at 100 bits, reduced precision cost 0.50 dB in end-to-end PSNR on average.</p>
+          <p>At 100 and 1,000 bits, a classifier trained on parameter summaries and SRNet applied to stored phase each scored 0.500 ROC-AUC on source-disjoint tests. These results describe the two detectors and payloads tested. The optical experiments cover a single focal plane.</p>
       </div>
       <div class="project-resources">
-        <p>Code and data will be released upon acceptance.</p>
+        <p><a href="../../files/holographic-steganography-supplement.pdf#page=7">Recovery and detection protocols</a> · <a href="../../files/holographic-steganography-supplement.pdf#page=11">Results by dataset</a></p>
         <p>Questions about this work? <a href="mailto:jhpark.4745@gmail.com">Contact Jin-Hyeong Park</a>.</p>
       </div>
     </section>
