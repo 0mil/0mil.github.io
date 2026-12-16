@@ -11,23 +11,23 @@ import {
 function renderHologramCover(image) {
   return `<div class="pub-image-container">
                   <svg viewBox="0 0 160 160" width="100%" height="100%" role="img" aria-label="${escapeHtml(image.alt)}" style="border-radius:4px">
-                    <svg width="69" height="160" viewBox="33 5 182 422">
+                    <svg width="80" height="160" viewBox="4 5 211 422">
                       <image href="${escapeHtml(image.src)}" width="432" height="432"/>
                     </svg>
-                    <svg x="69" width="91" height="160" viewBox="246 8 91 160">
+                    <svg x="80" width="80" height="160" viewBox="255 8 80 160">
                       <image href="${escapeHtml(image.src)}" width="432" height="432"/>
                     </svg>
                     <g fill="none" stroke="#a00" stroke-width="1.6">
-                      <circle cx="114" cy="28" r="8"/>
-                      <path d="M107 32 77 85 M121 32 151 85"/>
+                      <circle cx="120" cy="28" r="8"/>
+                      <path d="M112.56 30.94 85.58 93.42 M127.44 30.94 154.42 93.42"/>
                     </g>
-                    <clipPath id="phase-inset"><circle cx="114" cy="107" r="43"/></clipPath>
+                    <clipPath id="phase-inset"><circle cx="120" cy="107" r="37"/></clipPath>
                     <g clip-path="url(#phase-inset)">
-                      <svg x="71" y="64" width="86" height="86" viewBox="355 105 162 162">
+                      <svg x="83" y="70" width="74" height="74" viewBox="355 105 162 162">
                         <image href="${escapeHtml(image.checkerboardSrc)}" width="893" height="1200"/>
                       </svg>
                     </g>
-                    <circle cx="114" cy="107" r="43" fill="none" stroke="white" stroke-width="1.5"/>
+                    <circle cx="120" cy="107" r="37" fill="none" stroke="white" stroke-width="1.5"/>
                   </svg>
                 </div>`
 }

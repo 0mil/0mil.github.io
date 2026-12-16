@@ -3,7 +3,7 @@ export const publications = [
     slug: "holographic-steganography",
     title: "Double-Phase Hologram Steganography using Keyed Gabor Splatting Representations",
     authors: "Jin-Hyeong Park, Yicheng Zhan, Kaan Akşit",
-    venue: "Optics Letters (Early Posting), 2026",
+    venue: "Optics Letters, 2026",
     image: {
       type: "image",
       src: "publications/holographic-steganography/static/images/overview-cover.png",
@@ -78,7 +78,6 @@ export const publications = [
   journal   = {Optics Letters},
   year      = {2026},
   publisher = {Optica Publishing Group},
-  note      = {Early Posting},
   DOI       = {10.1364/OL.619733}
 }`,
     },
