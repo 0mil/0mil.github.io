@@ -11,8 +11,8 @@
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans" rel="stylesheet">
   <link rel="stylesheet" href="../drc-3dgs/static/css/bulma.min.css">
   <link rel="stylesheet" href="../drc-3dgs/static/css/index.css">
-  <link rel="stylesheet" href="./static/css/project.css?v=primitives">
-  <script defer src="./static/js/fit-comparison.js"></script>
+  <link rel="stylesheet" href="./static/css/project.css?v=hover">
+  <script defer src="./static/js/fit-comparison.js?v=hover"></script>
   <script defer src="../../assets/site-config.js"></script>
   <script defer src="../../assets/analytics.js"></script>
 </head>
@@ -99,39 +99,53 @@
       <div class="section-copy">
         <p>A Gaussian primitive has a spectrum centered at zero frequency. Modulating it with a cosine shifts copies of that spectrum to opposite frequencies. A single Gabor primitive can therefore represent a local, oriented oscillation in the hologram.</p>
       </div>
-      <figure class="fit-spectra">
-        <a class="figure-link" href="./static/images/fit-spectra.png" aria-label="View full-size Fourier spectra">
-          <img src="./static/images/fit-spectra.png" width="1872" height="754" loading="lazy"
-               alt="Fourier power of the original phase patch, Gaussian fit and Gabor fit, with spatial frequency in cycles per pixel.">
-        </a>
-        <figcaption>The crossing bands in the original hologram are faint in the Gaussian fit and clearer in the Gabor fit. All three spectra use the same dB scale relative to the original peak.</figcaption>
-      </figure>
       <figure class="fit-comparison">
-        <p id="fit-instructions">Drag either divider or use the arrow keys to compare the Gaussian and Gabor fits.</p>
+        <p id="fit-instructions">Move across any image to compare all three views. On a touchscreen, swipe across a divider.</p>
         <div class="fit-panels">
           <div class="fit-panel">
-            <h3>Original reconstruction</h3>
-            <a class="figure-link fit-reference" href="./static/images/fit-original.png">
-              <img src="./static/images/fit-original.png" width="527" height="527" loading="lazy" alt="Reference reconstruction of a building façade with a fluted pilaster between two windows.">
-            </a>
+          <h3>Fourier spectrum</h3>
+          <div class="fit-reference">
+            <img src="./static/images/fit-original-spectrum.png" width="527" height="527" loading="lazy" alt="Crossing bands in the original hologram’s Fourier power spectrum.">
+            <span>Original</span>
           </div>
-          <div class="fit-panel">
-          <h3>Fitted reconstruction</h3>
           <div class="fit-slider">
             <div class="fit-side fit-gabor">
-              <img src="./static/images/fit-gabor.png" width="527" height="527" loading="lazy" alt="Gabor fit, Fitted reconstruction">
+              <img src="./static/images/fit-gabor-spectrum.png" width="527" height="527" loading="lazy" alt="Gabor fit, Fourier spectrum">
               <span>Gabor</span>
             </div>
             <div class="fit-side fit-gaussian">
-              <img src="./static/images/fit-gaussian.png" width="527" height="527" loading="lazy" alt="Gaussian fit, Fitted reconstruction">
+              <img src="./static/images/fit-gaussian-spectrum.png" width="527" height="527" loading="lazy" alt="Gaussian fit, Fourier spectrum">
               <span>Gaussian</span>
             </div>
             <div class="fit-divider" aria-hidden="true"></div>
-            <input type="range" min="0" max="100" value="50" aria-label="Gaussian share of Fitted reconstruction" aria-describedby="fit-instructions">
+            <input type="range" min="0" max="100" value="50" aria-label="Gaussian share of Fourier spectrum" aria-describedby="fit-instructions">
+          </div>
+        </div>
+          <div class="fit-panel">
+          <h3>Reconstruction</h3>
+          <div class="fit-reference fit-scene">
+            <img src="./static/images/fit-original.png" width="527" height="527" loading="lazy" alt="Reference reconstruction with a box marking the fluted pilaster between two windows.">
+            <span>Original</span>
+          </div>
+          <div class="fit-slider">
+            <div class="fit-side fit-gabor">
+              <img src="./static/images/fit-gabor.png" width="527" height="527" loading="lazy" alt="Gabor fit, Reconstruction">
+              <span>Gabor</span>
+            </div>
+            <div class="fit-side fit-gaussian">
+              <img src="./static/images/fit-gaussian.png" width="527" height="527" loading="lazy" alt="Gaussian fit, Reconstruction">
+              <span>Gaussian</span>
+            </div>
+            <div class="fit-divider" aria-hidden="true"></div>
+            <input type="range" min="0" max="100" value="50" aria-label="Gaussian share of Reconstruction" aria-describedby="fit-instructions">
           </div>
         </div>
           <div class="fit-panel">
           <h3>Pilaster detail</h3>
+          <div class="fit-reference">
+            <img src="./static/images/fit-original-detail.png" width="237" height="237" loading="lazy" alt="Vertical grooves in the original 48 × 48 crop.">
+            <span>Original</span>
+          </div>
           <div class="fit-slider">
             <div class="fit-side fit-gabor">
               <img src="./static/images/fit-gabor-detail.png" width="237" height="237" loading="lazy" alt="Gabor fit, Pilaster detail">
@@ -146,7 +160,10 @@
           </div>
         </div>
         </div>
-        <figcaption>At the +2.5 mm focal plane, both fits reproduce the spacing of the vertical grooves. The Gabor fit retains more of their contrast. The orange box marks the 48 × 48 region enlarged in the detail view.</figcaption>
+        <figcaption>
+          <p>The crossing bands in the original hologram are faint in the Gaussian fit and clearer in the Gabor fit. All three spectra use the same dB scale relative to the original peak. <a href="./static/images/fit-spectra.png">View spectra with axes and scale</a>.</p>
+          <p>At the +2.5 mm focal plane, both fits reproduce the spacing of the vertical grooves. The Gabor fit retains more of their contrast. The orange box marks the 48 × 48 region enlarged in the detail view.</p>
+        </figcaption>
       </figure>
       <div class="section-copy">
         <p>Before embedding, we fitted each component for 10,000 updates using 24,000 Gaussian or 16,000 Gabor primitives. Both methods stored 384,000 parameter entries per patch.</p>

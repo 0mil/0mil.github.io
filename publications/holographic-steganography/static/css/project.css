@@ -239,16 +239,18 @@ figcaption {
   padding-left: 0.25rem;
 }
 
-.fit-spectra,
 .fit-comparison {
-  max-width: 880px;
   margin: 1.8rem auto;
 }
 
-.fit-spectra figcaption,
 .fit-comparison figcaption {
-  max-width: 780px;
+  max-width: 840px;
   margin-inline: auto;
+  text-align: left;
+}
+
+.fit-comparison figcaption p + p {
+  margin-top: 0.4rem;
 }
 
 #fit-instructions {
@@ -275,10 +277,15 @@ figcaption {
   position: relative;
   aspect-ratio: 1;
   overflow: hidden;
+  cursor: ew-resize;
+}
+
+.fit-reference {
+  margin-bottom: 0.65rem;
 }
 
 /* The 48-pixel inset begins at (152, 148) in the 400-pixel crop. */
-.fit-reference::after {
+.fit-scene::after {
   content: "";
   position: absolute;
   left: 38%;
@@ -297,10 +304,12 @@ figcaption {
   margin: 0;
 }
 
-.fit-side img {
+.fit-side img,
+.fit-reference img {
   display: block;
   width: 100%;
   height: 100%;
+  pointer-events: none;
 }
 
 .fit-gaussian {
@@ -311,8 +320,10 @@ figcaption {
   clip-path: inset(0 0 0 var(--split, 50%));
 }
 
-.fit-side span {
+.fit-side span,
+.fit-reference span {
   position: absolute;
+  pointer-events: none;
   top: 0.6rem;
   padding: 0.15rem 0.45rem;
   border-radius: 3px;
@@ -321,7 +332,8 @@ figcaption {
   font-size: 0.8rem;
 }
 
-.fit-gaussian span {
+.fit-gaussian span,
+.fit-reference span {
   left: 0.6rem;
 }
 
@@ -369,8 +381,42 @@ figcaption {
 @media screen and (max-width: 720px) {
   .fit-panels {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 400px;
-    margin: 0 auto;
+    gap: 1.5rem;
+  }
+
+  .fit-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.5rem;
+  }
+
+  .fit-panel h3 {
+    grid-column: 1 / -1;
+  }
+
+  .fit-reference {
+    margin: 0;
+  }
+
+  .fit-comparison span {
+    top: 0.3rem;
+    font-size: 0.68rem;
+    padding: 0.12rem 0.25rem;
+  }
+
+  .fit-gaussian span,
+  .fit-reference span {
+    left: 0.3rem;
+  }
+
+  .fit-gabor span {
+    right: 0.3rem;
+  }
+
+  .fit-divider::after {
+    width: 1.55rem;
+    height: 1.55rem;
+    font-size: 1rem;
   }
 }
 
