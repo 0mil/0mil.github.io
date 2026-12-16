@@ -51,6 +51,18 @@
   ],
   news: [
     {
+      date: "December 2026",
+      parts: [
+        { text: "Optics Letters accepted our paper on " },
+        {
+          text: "holographic steganography",
+          href: "publications/holographic-steganography/",
+          accent: true,
+        },
+        { text: "." },
+      ],
+    },
+    {
       date: "October 2026",
       parts: [
         {
