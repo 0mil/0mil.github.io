@@ -37,12 +37,34 @@ function renderResourceLink({ href, label }) {
   return `<a href="${escapeHtml(href)}" class="pub-link" data-resource="${escapeHtml(label)}">${escapeHtml(text)}</a>`
 }
 
-function renderPublicationLinks({ links, detail }) {
+function renderCitation({ title, citation }) {
+  const { key, ...fields } = citation
+  const bibTitle = title.replaceAll("ï", String.raw`{\"i}`)
+  const lines = Object.entries({ title: `{${bibTitle}}`, ...fields })
+    .map(([name, value]) => `  ${name.padEnd(7)} = {${value}}`)
+  const bibtex = `@article{${key},\n${lines.join(",\n")}\n}`
+  const id = escapeHtml(key)
+  return `<dialog class="citation-dialog" id="${id}" aria-labelledby="${id}-heading">
+                    <h4 id="${id}-heading">BibTeX · ${escapeHtml(citation.journal)} (${citation.year})</h4>
+                    <pre><code>${escapeHtml(bibtex)}</code></pre>
+                    <form method="dialog">
+                      <button type="button" data-copy-citation aria-live="polite">Copy BibTeX</button>
+                      <a download="${id}.bib" href="data:application/x-bibtex;charset=utf-8,${encodeURIComponent(bibtex + "\n")}">Download .bib</a>
+                      <button type="submit">Close</button>
+                    </form>
+                  </dialog>`
+}
+
+function renderPublicationLinks({ links, detail, citation }) {
   const materials = []
   const citations = []
-  if (detail?.doi) {
-    const doi = escapeHtml(detail.doi)
+  const identifier = citation?.doi ?? detail?.doi
+  if (identifier) {
+    const doi = escapeHtml(identifier)
     citations.push(`<a href="https://doi.org/${doi}" class="pub-link" data-resource="doi" aria-label="DOI ${doi}" title="${doi}">DOI <span aria-hidden="true">↗</span></a>`)
+  }
+  if (citation) {
+    citations.push(`<button class="pub-link" type="button" data-resource="bibtex" aria-haspopup="dialog" aria-controls="${escapeHtml(citation.key)}">BibTeX</button>`)
   }
   for (const link of links) {
     const group = link.label === "bibtex" ? citations : materials
@@ -87,7 +109,7 @@ function renderPublicationCard(publication) {
                   </div>
                   <div class="resource-links pub-links">
                     ${renderPublicationLinks(publication)}
-                  </div>
+                  </div>${publication.citation ? "\n                  " + renderCitation(publication) : ""}
                 </div>
               </article>`
 }
@@ -263,7 +285,7 @@ export function renderHomePage({ site, home, publications, projects }) {
 
   ${renderFooter({ text: site.title })} 
 
-  <script src="assets/main.js"></script>`
+  <script src="assets/main.js?v=citations"></script>`
 
   return renderDocument({
     head: renderHead({

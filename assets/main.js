@@ -43,6 +43,26 @@
     });
   });
 
+  document.querySelectorAll('button[data-resource="bibtex"]').forEach(function (trigger) {
+    const dialog = document.getElementById(trigger.getAttribute("aria-controls"));
+    const copy = dialog.querySelector("[data-copy-citation]");
+    const code = dialog.querySelector("code");
+    trigger.addEventListener("click", function () {
+      copy.textContent = "Copy BibTeX";
+      dialog.showModal();
+    });
+    copy.addEventListener("click", async function () {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        copy.textContent = "Copied!";
+      } catch {
+        const selection = window.getSelection();
+        selection.selectAllChildren(code);
+        copy.textContent = "Selected · copy manually";
+      }
+    });
+  });
+
   const lightbox = document.querySelector("[data-gallery-lightbox]");
   if (!lightbox) {
     return;

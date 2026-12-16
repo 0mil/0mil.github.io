@@ -103,9 +103,18 @@ export const publications = [
     featured: true,
   },
   {
-    title: "Multi-label Naive Bayes Classifier Considering Label Dependence",
-    authors: "Hae Cheon Kim, Jin-Hyeong Park, Dae Won Kim, Jaesung Lee",
+    title: "Multilabel naïve Bayes classification considering label dependence",
+    authors: "Hae-Cheon Kim, Jin-Hyeong Park, Dae-Won Kim, Jaesung Lee",
     venue: "Pattern Recognition Letters, 2020",
+    citation: {
+      key: "Kim2020Multilabel",
+      author: "Kim, Hae-Cheon and Park, Jin-Hyeong and Kim, Dae-Won and Lee, Jaesung",
+      journal: "Pattern Recognition Letters",
+      year: 2020,
+      volume: 136,
+      pages: "279--285",
+      doi: "10.1016/j.patrec.2020.06.021",
+    },
     image: {
       type: "journal",
       lines: ["Pattern", "Recognition", "Letters"],
@@ -114,9 +123,19 @@ export const publications = [
     featured: false,
   },
   {
-    title: "Compact Feature Subset Based Multi-label Music Categorization for Mobile Devices",
-    authors: "Jaesung Lee, Wangduk Seo, Jin-Hyeong Park, Dae Won Kim",
-    venue: "Multimedia Tools and Applications, 2018",
+    title: "Compact feature subset-based multi-label music categorization for mobile devices",
+    authors: "Jaesung Lee, Wangduk Seo, Jin-Hyeong Park, Dae-Won Kim",
+    venue: "Multimedia Tools and Applications, 2019 (online 2018)",
+    citation: {
+      key: "Lee2019Compact",
+      author: "Lee, Jaesung and Seo, Wangduk and Park, Jin-Hyeong and Kim, Dae-Won",
+      journal: "Multimedia Tools and Applications",
+      year: 2019,
+      volume: 78,
+      number: 4,
+      pages: "4869--4883",
+      doi: "10.1007/s11042-018-6100-8",
+    },
     image: {
       type: "journal",
       lines: ["Multimedia", "Tools & Applications"],
