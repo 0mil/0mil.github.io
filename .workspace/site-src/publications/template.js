@@ -13,10 +13,10 @@ export function renderPublicationPage({ site, publication }) {
   const resourceLinks = publication.links
     .filter((link) => link.label !== "project page")
     .map((link) => {
-      if (link.label === "DOI") {
-        return `<a class="button is-rounded is-dark" href="${escapeHtml(link.href)}">DOI</a>`
+      if (link.label === "bibtex") {
+        return `<a class="button is-rounded is-dark" href="#BibTeX">BibTeX</a>`
       }
-      const label = link.label === "manuscript" ? "Manuscript" : "Supplement"
+      const label = link.label === "paper" ? "Paper" : "Supplement"
       return `<a class="button is-rounded is-dark" href="../../${escapeHtml(link.href)}">${label} <span class="file-type">PDF</span></a>`
     })
     .join("\n          ")
@@ -176,7 +176,12 @@ export function renderPublicationPage({ site, publication }) {
         <p>${escapeHtml(detail.releaseNote)}</p>
         ${contact ? `<p>Questions about this work? <a href="${escapeHtml(contact.href)}">Contact Jin-Hyeong Park</a>.</p>` : ""}
       </div>
-    </section>
+    </section>${detail.bibtex ? `
+
+    <section class="project-section content" id="BibTeX" aria-labelledby="bibtex-heading">
+      <h2 class="title is-3" id="bibtex-heading">BibTeX</h2>
+      <pre><code>${escapeHtml(detail.bibtex)}</code></pre>
+    </section>` : ""}
   </main>
 
   <footer class="project-footer">

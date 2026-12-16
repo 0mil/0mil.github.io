@@ -6,14 +6,14 @@ export const publications = [
     venue: "Optics Letters (Early Posting), 2026",
     image: {
       type: "image",
-      src: "publications/holographic-steganography/static/images/hardware.png",
-      alt: "Optical captures before and after embedding a 100-bit payload",
+      src: "publications/holographic-steganography/static/images/overview-cover.png",
+      alt: "Lighthouse target beside its double-phase hologram with a checkerboard inset marked",
     },
     links: [
       { href: "publications/holographic-steganography/", label: "project page" },
-      { href: "https://doi.org/10.1364/OL.619733", label: "DOI" },
-      { href: "files/holographic-steganography-manuscript.pdf", label: "manuscript" },
+      { href: "files/holographic-steganography-manuscript.pdf", label: "paper" },
       { href: "files/holographic-steganography-supplement.pdf", label: "supplement" },
+      { href: "publications/holographic-steganography/#BibTeX", label: "bibtex" },
     ],
     featured: true,
     detail: {
@@ -71,6 +71,15 @@ export const publications = [
         "The saved-state decoder recovers all 4,500 tested payloads after save and reload. Supplementary experiments also test primitive reordering, reduced-precision storage, and keyless detection. These evaluations apply to the tested protocols and classifiers.",
       ],
       releaseNote: "Code and data will be released upon acceptance.",
+      bibtex: `@article{10.1364:OL.619733,
+  title     = {{Double-Phase Hologram Steganography using Keyed Gabor Splatting Representations}},
+  author    = {Park, Jin-Hyeong and Zhan, Yicheng and Ak{\\c{s}}it, Kaan},
+  journal   = {Optics Letters},
+  year      = {2026},
+  publisher = {Optica Publishing Group},
+  note      = {Early Posting},
+  DOI       = {10.1364/OL.619733}
+}`,
     },
   },
   {
