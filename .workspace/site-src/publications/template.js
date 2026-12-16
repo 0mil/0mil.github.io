@@ -10,6 +10,7 @@ export function renderPublicationPage({ site, publication }) {
   const affiliations = detail.affiliations.map((affiliation) =>
     `<span class="author-block"><sup>${escapeHtml(affiliation.id)}</sup>${escapeHtml(affiliation.name)}</span>`
   ).join(" ")
+  const pdfHref = (href) => escapeHtml(/^https?:\/\//i.test(href) ? href : `../../${href}`)
   const resourceLinks = publication.links
     .filter((link) => link.label !== "project page")
     .flatMap((link) => {
@@ -17,7 +18,7 @@ export function renderPublicationPage({ site, publication }) {
         return `<a class="resource-link" href="#BibTeX">BibTeX</a>`
       }
       const paper = link.label === "paper"
-      const pdf = `<a class="resource-link${paper ? " paper-link" : ""}" href="../../${escapeHtml(link.href)}">${paper ? "Paper" : "Supplement"} <span class="file-type">PDF</span></a>`
+      const pdf = `<a class="resource-link${paper ? " paper-link" : ""}" href="${pdfHref(link.href)}">${paper ? "Paper" : "Supplement"} <span class="file-type">PDF</span></a>`
       if (!paper || !detail.doi) return pdf
       const doi = escapeHtml(detail.doi)
       return [pdf, `<a class="resource-link doi-link" href="https://doi.org/${doi}">DOI <span>${doi}</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>`]
@@ -34,7 +35,7 @@ export function renderPublicationPage({ site, publication }) {
   ).join("\n              ")
   const contact = site.socialLinks.find((link) => link.label === "Email")
   const supplement = publication.links.find((link) => link.label === "supplement")
-  const supplementPath = `../../${escapeHtml(supplement.href)}`
+  const supplementPath = pdfHref(supplement.href)
   const fitComparison = (title, suffix, size, referenceAlt) => `<div class="fit-panel">
           <h3>${title}</h3>
           <div class="fit-reference${suffix === "" ? " fit-scene" : ""}">

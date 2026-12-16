@@ -14,8 +14,8 @@ export const publications = [
     },
     links: [
       { href: "publications/holographic-steganography/", label: "project page" },
-      { href: "files/holographic-steganography-manuscript.pdf", label: "paper" },
-      { href: "files/holographic-steganography-supplement.pdf", label: "supplement" },
+      { href: "https://www.kaanaksit.com/assets/pdf/ParkEtAl_OpticsLetters2027_Double_phase_hologram_steganography_using_keyed_gabor_splatting_representations.pdf", label: "paper" },
+      { href: "https://www.kaanaksit.com/assets/pdf/ParkEtAl_OpticsLetters2027_Supplementary_Double_phase_hologram_steganography_using_keyed_gabor_splatting_representations.pdf", label: "supplement" },
       { href: "publications/holographic-steganography/#BibTeX", label: "bibtex" },
     ],
     featured: true,
