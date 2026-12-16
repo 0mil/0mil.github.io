@@ -858,35 +858,49 @@ img {
   color: var(--accent);
 }
 
-/* Use the same tint strength for every resource in the publication list. */
+/* Keep research materials together and separate them from citation links. */
+.pub-card .pub-links {
+  gap: 9px 18px;
+}
+
+.pub-link-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .pub-links [data-resource="project page"] {
-  --ink: #285880;
-  --ink-dark: #a6d2f8;
+  --ink: #254e82;
+  --ink-dark: #a3ccff;
+  --tint: 12%;
 }
 
 .pub-links [data-resource="paper"] {
-  --ink: #146358;
-  --ink-dark: #93daca;
-}
-
-.pub-links [data-resource="doi"] {
-  --ink: #865212;
-  --ink-dark: #f2c581;
+  --ink: #1c6078;
+  --ink-dark: #95d9ec;
 }
 
 .pub-links [data-resource="supplement"] {
-  --ink: #67498a;
-  --ink-dark: #ceb3f1;
+  --ink: #465b73;
+  --ink-dark: #bdcfe6;
+  --tint: 7%;
+}
+
+.pub-links [data-resource="doi"] {
+  --ink: #805114;
+  --ink-dark: #efc380;
+  --tint: 11%;
 }
 
 .pub-links [data-resource="bibtex"] {
-  --ink: #46596c;
-  --ink-dark: #bccbd9;
+  --ink: #814735;
+  --ink-dark: #efb69f;
+  --tint: 8%;
 }
 
 .pub-links .pub-link {
   color: var(--ink, var(--accent));
-  background: color-mix(in srgb, currentColor 9%, var(--bg-primary));
+  background: color-mix(in srgb, currentColor var(--tint, 9%), var(--bg-primary));
   border-color: color-mix(in srgb, currentColor 33%, var(--bg-primary));
   white-space: nowrap;
   font-weight: 500;
@@ -1142,6 +1156,14 @@ img {
     padding: 0.18rem 0.4rem;
   }
 
+  .pub-link-group {
+    gap: 4px;
+  }
+
+  .pub-link-group .pub-link {
+    padding-inline: 5px;
+  }
+
   .pub-title,
   .project-title {
     margin-bottom: 0.22rem;
@@ -1159,6 +1181,21 @@ img {
 
   .cloud-widget-frame {
     height: 230px;
+  }
+}
+
+/* Give longer resource lists the full card width on small screens. */
+@media (max-width: 409px) {
+  .pub-card:has([data-resource="supplement"]) {
+    row-gap: 9px;
+  }
+
+  .pub-info:has([data-resource="supplement"]) {
+    display: contents;
+  }
+
+  .pub-links:has([data-resource="supplement"]) {
+    grid-column: 1 / -1;
   }
 }
 

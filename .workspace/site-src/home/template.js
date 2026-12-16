@@ -33,14 +33,24 @@ function renderHologramCover(image) {
 }
 
 function renderPublicationLinks({ links, detail }) {
-  return links.flatMap(({ href, label }) => {
-    const text = label === "bibtex" ? "BibTeX" : label
-    const link = `<a href="${escapeHtml(href)}" class="pub-link" data-resource="${escapeHtml(label)}">${escapeHtml(text)}</a>`
-    if (label !== "paper" || !detail?.doi) return link
-
+  const materials = []
+  const citations = []
+  if (detail?.doi) {
     const doi = escapeHtml(detail.doi)
-    return [link, `<a href="https://doi.org/${doi}" class="pub-link" data-resource="doi" aria-label="DOI ${doi}" title="${doi}">DOI <span aria-hidden="true">↗</span></a>`]
-  }).join("\n                    ")
+    citations.push(`<a href="https://doi.org/${doi}" class="pub-link" data-resource="doi" aria-label="DOI ${doi}" title="${doi}">DOI <span aria-hidden="true">↗</span></a>`)
+  }
+  for (const { href, label } of links) {
+    const text = label === "bibtex" ? "BibTeX" : label
+    const group = label === "bibtex" ? citations : materials
+    group.push(`<a href="${escapeHtml(href)}" class="pub-link" data-resource="${escapeHtml(label)}">${escapeHtml(text)}</a>`)
+  }
+  const renderGroup = (name, items) => items.length
+    ? `<div class="pub-link-group" role="group" aria-label="${name}">${items.join(" ")}</div>`
+    : ""
+  return [
+    renderGroup("Research materials", materials),
+    renderGroup("Publication record and citation", citations),
+  ].filter(Boolean).join("\n                    ")
 }
 
 function renderPublicationCard(publication) {
@@ -66,9 +76,11 @@ function renderPublicationCard(publication) {
   return `<article class="pub-card">
                 ${imageMarkup}
                 <div class="pub-info">
-                  <h3 class="pub-title">${escapeHtml(publication.title)}</h3>
-                  <p class="pub-authors">${escapeHtml(publication.authors)}</p>
-                  <p class="pub-venue">${escapeHtml(publication.venue)}</p>
+                  <div class="pub-details">
+                    <h3 class="pub-title">${escapeHtml(publication.title)}</h3>
+                    <p class="pub-authors">${escapeHtml(publication.authors)}</p>
+                    <p class="pub-venue">${escapeHtml(publication.venue)}</p>
+                  </div>
                   <div class="pub-links">
                     ${renderPublicationLinks(publication)}
                   </div>
