@@ -858,6 +858,54 @@ img {
   color: var(--accent);
 }
 
+/* Use the same tint strength for every resource in the publication list. */
+.pub-links [data-resource="project page"] {
+  --ink: #285880;
+  --ink-dark: #a6d2f8;
+}
+
+.pub-links [data-resource="paper"] {
+  --ink: #146358;
+  --ink-dark: #93daca;
+}
+
+.pub-links [data-resource="doi"] {
+  --ink: #865212;
+  --ink-dark: #f2c581;
+}
+
+.pub-links [data-resource="supplement"] {
+  --ink: #67498a;
+  --ink-dark: #ceb3f1;
+}
+
+.pub-links [data-resource="bibtex"] {
+  --ink: #46596c;
+  --ink-dark: #bccbd9;
+}
+
+.pub-links .pub-link {
+  color: var(--ink, var(--accent));
+  background: color-mix(in srgb, currentColor 9%, var(--bg-primary));
+  border-color: color-mix(in srgb, currentColor 33%, var(--bg-primary));
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+[data-theme="dark"] .pub-links .pub-link {
+  color: var(--ink-dark, var(--accent));
+}
+
+.pub-links .pub-link:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, currentColor 17%, var(--bg-primary));
+  border-color: currentColor;
+}
+
+.pub-links .pub-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .page-shell {
   min-height: 100vh;
 }

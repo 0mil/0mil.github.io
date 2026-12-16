@@ -32,6 +32,17 @@ function renderHologramCover(image) {
                 </div>`
 }
 
+function renderPublicationLinks({ links, detail }) {
+  return links.flatMap(({ href, label }) => {
+    const text = label === "bibtex" ? "BibTeX" : label
+    const link = `<a href="${escapeHtml(href)}" class="pub-link" data-resource="${escapeHtml(label)}">${escapeHtml(text)}</a>`
+    if (label !== "paper" || !detail?.doi) return link
+
+    const doi = escapeHtml(detail.doi)
+    return [link, `<a href="https://doi.org/${doi}" class="pub-link" data-resource="doi" aria-label="DOI ${doi}" title="${doi}">DOI <span aria-hidden="true">↗</span></a>`]
+  }).join("\n                    ")
+}
+
 function renderPublicationCard(publication) {
   const imageMarkup =
     publication.image.type === "journal"
@@ -59,12 +70,7 @@ function renderPublicationCard(publication) {
                   <p class="pub-authors">${escapeHtml(publication.authors)}</p>
                   <p class="pub-venue">${escapeHtml(publication.venue)}</p>
                   <div class="pub-links">
-                    ${publication.links
-                      .map(
-                        (link) =>
-                          `<a href="${escapeHtml(link.href)}" class="pub-link">${escapeHtml(link.label)}</a>`
-                      )
-                      .join("\n                    ")}
+                    ${renderPublicationLinks(publication)}
                   </div>
                 </div>
               </article>`
