@@ -7,7 +7,8 @@ export const publications = [
     image: {
       type: "image",
       src: "publications/holographic-steganography/static/images/overview-cover.png",
-      alt: "Lighthouse target beside its double-phase hologram with a checkerboard inset marked",
+      checkerboardSrc: "publications/holographic-steganography/static/images/method.png",
+      alt: "Lighthouse beside its double-phase hologram, with a magnified checkerboard of high (H) and low (L) phase values",
     },
     links: [
       { href: "publications/holographic-steganography/", label: "project page" },

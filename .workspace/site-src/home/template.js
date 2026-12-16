@@ -7,6 +7,31 @@ import {
   renderThemeToggle,
 } from "../shared/templates/shared.js"
 
+// Frame the lighthouse, phase pattern and H/L inset from the paper at thumbnail size.
+function renderHologramCover(image) {
+  return `<div class="pub-image-container">
+                  <svg viewBox="0 0 160 160" width="100%" height="100%" role="img" aria-label="${escapeHtml(image.alt)}" style="border-radius:4px">
+                    <svg width="69" height="160" viewBox="33 5 182 422">
+                      <image href="${escapeHtml(image.src)}" width="432" height="432"/>
+                    </svg>
+                    <svg x="69" width="91" height="160" viewBox="246 8 91 160">
+                      <image href="${escapeHtml(image.src)}" width="432" height="432"/>
+                    </svg>
+                    <g fill="none" stroke="#a00" stroke-width="1.6">
+                      <circle cx="114" cy="28" r="8"/>
+                      <path d="M107 32 77 85 M121 32 151 85"/>
+                    </g>
+                    <clipPath id="phase-inset"><circle cx="114" cy="107" r="43"/></clipPath>
+                    <g clip-path="url(#phase-inset)">
+                      <svg x="71" y="64" width="86" height="86" viewBox="355 105 162 162">
+                        <image href="${escapeHtml(image.checkerboardSrc)}" width="893" height="1200"/>
+                      </svg>
+                    </g>
+                    <circle cx="114" cy="107" r="43" fill="none" stroke="white" stroke-width="1.5"/>
+                  </svg>
+                </div>`
+}
+
 function renderPublicationCard(publication) {
   const imageMarkup =
     publication.image.type === "journal"
@@ -20,6 +45,8 @@ function renderPublicationCard(publication) {
                         .join("\n                      ")}
                     </div>
                   </div>`
+      : publication.image.checkerboardSrc
+      ? renderHologramCover(publication.image)
       : `<div class="pub-image-container">
                   <div class="img-after"><img src="${escapeHtml(publication.image.src)}" alt="${escapeHtml(publication.image.alt)}"></div>
                   <img src="${escapeHtml(publication.image.src)}" alt="${escapeHtml(publication.title)}">
