@@ -239,6 +239,141 @@ figcaption {
   padding-left: 0.25rem;
 }
 
+.fit-spectra,
+.fit-comparison {
+  max-width: 880px;
+  margin: 1.8rem auto;
+}
+
+.fit-spectra figcaption,
+.fit-comparison figcaption {
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+#fit-instructions {
+  margin-bottom: 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.fit-panels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.fit-panel h3 {
+  margin-bottom: 0.55rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.fit-reference,
+.fit-slider {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+/* The 48-pixel inset begins at (152, 148) in the 400-pixel crop. */
+.fit-reference::after {
+  content: "";
+  position: absolute;
+  left: 38%;
+  top: 37%;
+  width: 12%;
+  height: 12%;
+  outline: 2px solid #d55e00;
+}
+
+.fit-side,
+.fit-slider input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.fit-side img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fit-gaussian {
+  clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0);
+}
+
+.fit-gabor {
+  clip-path: inset(0 0 0 var(--split, 50%));
+}
+
+.fit-side span {
+  position: absolute;
+  top: 0.6rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 3px;
+  background: rgb(15 24 32 / 78%);
+  color: white;
+  font-size: 0.8rem;
+}
+
+.fit-gaussian span {
+  left: 0.6rem;
+}
+
+.fit-gabor span {
+  right: 0.6rem;
+}
+
+.fit-divider {
+  position: absolute;
+  inset: 0 auto 0 var(--split, 50%);
+  width: 2px;
+  transform: translateX(-50%);
+  background: white;
+  box-shadow: 0 0 3px #0006;
+}
+
+.fit-divider::after {
+  content: "↔";
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 77%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2rem;
+  height: 2rem;
+  color: #25394a;
+  background: white;
+  border-radius: 50%;
+  font: 1.3rem/1 sans-serif;
+  box-shadow: 0 1px 5px #0004;
+}
+
+.fit-slider input {
+  cursor: ew-resize;
+  opacity: 0;
+  touch-action: pan-y;
+}
+
+.fit-slider:focus-within {
+  outline: 3px solid #209cee;
+  outline-offset: 3px;
+}
+
+@media screen and (max-width: 720px) {
+  .fit-panels {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+
 .table-scroll {
   max-width: 860px;
   margin: 1.3rem auto 0;

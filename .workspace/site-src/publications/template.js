@@ -33,6 +33,21 @@ export function renderPublicationPage({ site, publication }) {
   const contact = site.socialLinks.find((link) => link.label === "Email")
   const supplement = publication.links.find((link) => link.label === "supplement")
   const supplementPath = `../../${escapeHtml(supplement.href)}`
+  const fitComparison = (title, suffix, size) => `<div class="fit-panel">
+          <h3>${title}</h3>
+          <div class="fit-slider">
+            <div class="fit-side fit-gabor">
+              <img src="./static/images/fit-gabor${suffix}.png" width="${size}" height="${size}" loading="lazy" alt="Gabor fit, ${title}">
+              <span>Gabor</span>
+            </div>
+            <div class="fit-side fit-gaussian">
+              <img src="./static/images/fit-gaussian${suffix}.png" width="${size}" height="${size}" loading="lazy" alt="Gaussian fit, ${title}">
+              <span>Gaussian</span>
+            </div>
+            <div class="fit-divider" aria-hidden="true"></div>
+            <input type="range" min="0" max="100" value="50" aria-label="Gaussian share of ${title}" aria-describedby="fit-instructions">
+          </div>
+        </div>`
 
   return renderDocument({
     head: `<meta charset="utf-8">
@@ -45,7 +60,8 @@ export function renderPublicationPage({ site, publication }) {
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans" rel="stylesheet">
   <link rel="stylesheet" href="../drc-3dgs/static/css/bulma.min.css">
   <link rel="stylesheet" href="../drc-3dgs/static/css/index.css">
-  <link rel="stylesheet" href="./static/css/project.css">
+  <link rel="stylesheet" href="./static/css/project.css?v=primitives">
+  <script defer src="./static/js/fit-comparison.js"></script>
   <script defer src="../../assets/site-config.js"></script>
   <script defer src="../../assets/analytics.js"></script>`,
     body: `  <nav class="project-nav" aria-label="Project navigation">
@@ -114,6 +130,38 @@ export function renderPublicationPage({ site, publication }) {
               ${steps}
           </ol>
         </div>
+      </div>
+    </section>
+
+    <section class="project-section" id="why-gabor" aria-labelledby="why-gabor-heading">
+      <h2 class="title is-3" id="why-gabor-heading">Why Gabor Primitives?</h2>
+      <div class="section-copy">
+        <p>${escapeHtml(detail.primitives.explanation)}</p>
+      </div>
+      <figure class="fit-spectra">
+        <a class="figure-link" href="./static/images/fit-spectra.png" aria-label="View full-size Fourier spectra">
+          <img src="./static/images/fit-spectra.png" width="1872" height="754" loading="lazy"
+               alt="Fourier power of the original phase patch, Gaussian fit and Gabor fit, with spatial frequency in cycles per pixel.">
+        </a>
+        <figcaption>${escapeHtml(detail.primitives.spectra)}</figcaption>
+      </figure>
+      <figure class="fit-comparison">
+        <p id="fit-instructions">Drag either divider or use the arrow keys to compare the Gaussian and Gabor fits.</p>
+        <div class="fit-panels">
+          <div class="fit-panel">
+            <h3>Original reconstruction</h3>
+            <a class="figure-link fit-reference" href="./static/images/fit-original.png">
+              <img src="./static/images/fit-original.png" width="527" height="527" loading="lazy" alt="Reference reconstruction of a building façade with a fluted pilaster between two windows.">
+            </a>
+          </div>
+          ${fitComparison("Fitted reconstruction", "", 527)}
+          ${fitComparison("Pilaster detail", "-detail", 237)}
+        </div>
+        <figcaption>${escapeHtml(detail.primitives.reconstruction)}</figcaption>
+      </figure>
+      <div class="section-copy">
+        <p>${escapeHtml(detail.primitives.protocol)}</p>
+        <p>${escapeHtml(detail.primitives.result)}</p>
       </div>
     </section>
 

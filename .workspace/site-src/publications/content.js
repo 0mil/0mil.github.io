@@ -46,6 +46,13 @@ export const publications = [
         { title: "Read the saved state", text: "The key and stable primitive identifiers reproduce the carrier selection, bit order and quantization offsets. The decoder reads each bit from the parity of its index." },
       ],
       setup: "We embedded 100 bits in a centered 512 × 512 patch, placed the patch back into the full hologram and simulated propagation to the +2.5 mm focal plane. We compared the same region with the reconstruction of the original hologram. We selected the carrier on 50 DIV2K images, then fixed the settings before evaluating 50 more DIV2K and 100 CLIC images.",
+      primitives: {
+        explanation: "A Gaussian primitive has a spectrum centered at zero frequency. Modulating it with a cosine shifts copies of that spectrum to opposite frequencies. A single Gabor primitive can therefore represent a local, oriented oscillation in the hologram.",
+        spectra: "The crossing bands in the original hologram are faint in the Gaussian fit and clearer in the Gabor fit. All three spectra use the same dB scale relative to the original peak.",
+        reconstruction: "At the +2.5 mm focal plane, both fits reproduce the spacing of the vertical grooves. The Gabor fit retains more of their contrast. The orange box marks the 48 × 48 region enlarged in the detail view.",
+        protocol: "Before embedding, we fitted each component for 10,000 updates using 24,000 Gaussian or 16,000 Gabor primitives. Both methods stored 384,000 parameter entries per patch.",
+        result: "Gabor reduced the mean absolute log-power error in the high-frequency band (⅓–½ cycles/pixel) on all 30 holograms. The median reduction was 5.39 dB.",
+      },
       benchmarkRows: [
         { method: "INRSteg", values: ["24.44", "20.17", "0.325", "0.759"] },
         { method: "GaussianImage-16k", values: ["40.17", "37.89", "0.917", "0.138"] },
