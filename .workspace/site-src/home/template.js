@@ -32,6 +32,11 @@ function renderHologramCover(image) {
                 </div>`
 }
 
+function renderResourceLink({ href, label }) {
+  const text = label === "bibtex" ? "BibTeX" : label
+  return `<a href="${escapeHtml(href)}" class="pub-link" data-resource="${escapeHtml(label)}">${escapeHtml(text)}</a>`
+}
+
 function renderPublicationLinks({ links, detail }) {
   const materials = []
   const citations = []
@@ -39,10 +44,9 @@ function renderPublicationLinks({ links, detail }) {
     const doi = escapeHtml(detail.doi)
     citations.push(`<a href="https://doi.org/${doi}" class="pub-link" data-resource="doi" aria-label="DOI ${doi}" title="${doi}">DOI <span aria-hidden="true">↗</span></a>`)
   }
-  for (const { href, label } of links) {
-    const text = label === "bibtex" ? "BibTeX" : label
-    const group = label === "bibtex" ? citations : materials
-    group.push(`<a href="${escapeHtml(href)}" class="pub-link" data-resource="${escapeHtml(label)}">${escapeHtml(text)}</a>`)
+  for (const link of links) {
+    const group = link.label === "bibtex" ? citations : materials
+    group.push(renderResourceLink(link))
   }
   const renderGroup = (name, items) => items.length
     ? `<div class="pub-link-group" role="group" aria-label="${name}">${items.join(" ")}</div>`
@@ -81,7 +85,7 @@ function renderPublicationCard(publication) {
                     <p class="pub-authors">${escapeHtml(publication.authors)}</p>
                     <p class="pub-venue">${escapeHtml(publication.venue)}</p>
                   </div>
-                  <div class="pub-links">
+                  <div class="resource-links pub-links">
                     ${renderPublicationLinks(publication)}
                   </div>
                 </div>
@@ -103,18 +107,7 @@ function renderProjectCard(project) {
                   <h4 class="project-title">${escapeHtml(project.title)}</h4>
                   <p class="project-venue">${escapeHtml(project.venue)}</p>
                   <p class="project-desc">${escapeHtml(project.cardDescription)}</p>
-                  ${
-                    links.length
-                      ? `<div class="project-links">
-                    ${links
-                      .map(
-                        (link) =>
-                          `<a href="${escapeHtml(link.href)}" class="pub-link">${escapeHtml(link.label)}</a>`
-                      )
-                      .join("\n                    ")}
-                  </div>`
-                      : ""
-                  }
+                  ${links.length ? `<div class="resource-links project-links">${links.map(renderResourceLink).join(" ")}</div>` : ""}
                 </div>
               </div>`
 }

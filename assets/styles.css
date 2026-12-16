@@ -829,8 +829,6 @@ img {
   margin-bottom: 0.6rem;
 }
 
-.pub-links,
-.project-links,
 .tag-list {
   display: flex;
   flex-wrap: wrap;
@@ -858,47 +856,44 @@ img {
   color: var(--accent);
 }
 
-/* Keep research materials together and separate them from citation links. */
-.pub-card .pub-links {
-  gap: 9px 18px;
-}
-
+/* Use one gap both within and between resource groups on all cards. */
+.resource-links,
 .pub-link-group {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.pub-links [data-resource="project page"] {
+.resource-links [data-resource="project page"] {
   --ink: #254e82;
   --ink-dark: #a3ccff;
   --tint: 12%;
 }
 
-.pub-links [data-resource="paper"] {
+.resource-links [data-resource="paper"] {
   --ink: #1c6078;
   --ink-dark: #95d9ec;
 }
 
-.pub-links [data-resource="supplement"] {
+.resource-links [data-resource="supplement"] {
   --ink: #465b73;
   --ink-dark: #bdcfe6;
   --tint: 7%;
 }
 
-.pub-links [data-resource="doi"] {
+.resource-links [data-resource="doi"] {
   --ink: #805114;
   --ink-dark: #efc380;
   --tint: 11%;
 }
 
-.pub-links [data-resource="bibtex"] {
+.resource-links [data-resource="bibtex"] {
   --ink: #814735;
   --ink-dark: #efb69f;
   --tint: 8%;
 }
 
-.pub-links .pub-link {
+.resource-links .pub-link {
   color: var(--ink, var(--accent));
   background: color-mix(in srgb, currentColor var(--tint, 9%), var(--bg-primary));
   border-color: color-mix(in srgb, currentColor 33%, var(--bg-primary));
@@ -906,16 +901,16 @@ img {
   font-weight: 500;
 }
 
-[data-theme="dark"] .pub-links .pub-link {
+[data-theme="dark"] .resource-links .pub-link {
   color: var(--ink-dark, var(--accent));
 }
 
-.pub-links .pub-link:is(:hover, :focus-visible) {
+.resource-links .pub-link:is(:hover, :focus-visible) {
   background: color-mix(in srgb, currentColor 17%, var(--bg-primary));
   border-color: currentColor;
 }
 
-.pub-links .pub-link:focus-visible {
+.resource-links .pub-link:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
@@ -1133,9 +1128,7 @@ img {
     display: none;
   }
 
-  .project-venue,
-  .pub-links,
-  .project-links {
+  .project-venue {
     display: flex;
   }
 
@@ -1145,22 +1138,13 @@ img {
     margin-bottom: 0.45rem;
   }
 
-  .pub-links,
-  .project-links {
-    gap: 0.3rem;
-  }
-
   .pub-link,
   .tag-pill {
     font-size: 0.72rem;
     padding: 0.18rem 0.4rem;
   }
 
-  .pub-link-group {
-    gap: 4px;
-  }
-
-  .pub-link-group .pub-link {
+  .resource-links .pub-link {
     padding-inline: 5px;
   }
 
