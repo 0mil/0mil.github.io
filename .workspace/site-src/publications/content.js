@@ -1,3 +1,5 @@
+const hologramDoi = "10.1364/OL.619733"
+
 export const publications = [
   {
     slug: "holographic-steganography",
@@ -18,6 +20,7 @@ export const publications = [
     ],
     featured: true,
     detail: {
+      doi: hologramDoi,
       description: "We embed messages in the parameters of a fitted double-phase hologram and recover them from the saved representation with a shared key.",
       authors: [
         { name: "Jin-Hyeong Park", affiliation: "1", href: "../../" },
@@ -78,7 +81,7 @@ export const publications = [
   journal   = {Optics Letters},
   year      = {2026},
   publisher = {Optica Publishing Group},
-  DOI       = {10.1364/OL.619733}
+  DOI       = {${hologramDoi}}
 }`,
     },
   },

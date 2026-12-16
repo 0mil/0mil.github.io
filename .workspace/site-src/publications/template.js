@@ -12,12 +12,15 @@ export function renderPublicationPage({ site, publication }) {
   ).join(" ")
   const resourceLinks = publication.links
     .filter((link) => link.label !== "project page")
-    .map((link) => {
+    .flatMap((link) => {
       if (link.label === "bibtex") {
-        return `<a class="button is-rounded is-dark" href="#BibTeX">BibTeX</a>`
+        return `<a class="resource-link" href="#BibTeX">BibTeX</a>`
       }
-      const label = link.label === "paper" ? "Paper" : "Supplement"
-      return `<a class="button is-rounded is-dark" href="../../${escapeHtml(link.href)}">${label} <span class="file-type">PDF</span></a>`
+      const paper = link.label === "paper"
+      const pdf = `<a class="resource-link${paper ? " paper-link" : ""}" href="../../${escapeHtml(link.href)}">${paper ? "Paper" : "Supplement"} <span class="file-type">PDF</span></a>`
+      if (!paper || !detail.doi) return pdf
+      const doi = escapeHtml(detail.doi)
+      return [pdf, `<a class="resource-link doi-link" href="https://doi.org/${doi}">DOI <span>${doi}</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>`]
     })
     .join("\n          ")
   const steps = detail.steps.map((step) =>
@@ -63,7 +66,7 @@ export function renderPublicationPage({ site, publication }) {
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans" rel="stylesheet">
   <link rel="stylesheet" href="../drc-3dgs/static/css/bulma.min.css">
   <link rel="stylesheet" href="../drc-3dgs/static/css/index.css">
-  <link rel="stylesheet" href="./static/css/project.css?v=hover">
+  <link rel="stylesheet" href="./static/css/project.css?v=doi">
   <script defer src="./static/js/fit-comparison.js?v=hover"></script>
   <script defer src="../../assets/site-config.js"></script>
   <script defer src="../../assets/analytics.js"></script>`,
