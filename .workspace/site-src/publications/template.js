@@ -29,7 +29,6 @@ export function renderPublicationPage({ site, publication }) {
   const tableRows = (rows) => rows.map((row) =>
     `<tr${row.ours ? ' class="our-result"' : ""}><th scope="row">${escapeHtml(row.method)}</th>${row.values.map((value) => `<td>${row.ours ? `<strong>${escapeHtml(value)}</strong>` : escapeHtml(value)}</td>`).join("")}</tr>`
   ).join("\n              ")
-  const paragraphs = (items) => items.map((text) => `<p>${escapeHtml(text)}</p>`).join("\n          ")
   const contact = site.socialLinks.find((link) => link.label === "Email")
   const supplement = publication.links.find((link) => link.label === "supplement")
   const supplementPath = `../../${escapeHtml(supplement.href)}`
@@ -88,7 +87,7 @@ export function renderPublicationPage({ site, publication }) {
   </header>
 
   <main class="project-main">
-    <section class="teaser has-text-centered" aria-label="Research overview">
+    <section class="teaser has-text-centered" id="overview" aria-label="Research overview">
       <p class="project-summary">${escapeHtml(detail.summary)}</p>
       <dl class="research-highlights" aria-label="Key findings">
         ${highlights}
@@ -114,22 +113,14 @@ export function renderPublicationPage({ site, publication }) {
       </figure>
     </section>
 
-    <section class="project-section" id="overview" aria-labelledby="overview-heading">
-      <h2 class="title is-3" id="overview-heading">Information hiding in holographic content</h2>
-      <div class="section-copy">
-          ${paragraphs(detail.motivation)}
-      </div>
-    </section>
-
     <section class="project-section" id="method" aria-labelledby="method-heading">
-      <h2 class="title is-3" id="method-heading">From a phase pattern to a keyed representation</h2>
+      <h2 class="title is-3" id="method-heading">How it works</h2>
       <div class="method-layout">
         <a class="figure-link method-figure" href="./static/images/method.png" aria-label="View full-size method pipeline">
           <img src="./static/images/method.png" width="893" height="1200" loading="lazy"
                alt="Pipeline: unpack the checkerboard hologram, fit two Gabor states, select a carrier by optical sensitivity, and use keyed QIM for embedding and recovery.">
         </a>
         <div class="method-copy">
-          <p>${escapeHtml(detail.overview)}</p>
           <ol class="method-steps">
               ${steps}
           </ol>
@@ -143,25 +134,23 @@ export function renderPublicationPage({ site, publication }) {
         <p>${escapeHtml(detail.primitives.explanation)}</p>
       </div>
       <figure class="fit-comparison">
-        <p id="fit-instructions">Move across any image to compare all three views. On a touchscreen, swipe across a divider.</p>
+        <p id="fit-instructions">Hover or swipe to compare all three views.</p>
         <div class="fit-panels">
           ${fitComparison("Fourier spectrum", "-spectrum", 527, "Crossing bands in the original hologram’s Fourier power spectrum.")}
           ${fitComparison("Reconstruction", "", 527, "Reference reconstruction with a box marking the fluted pilaster between two windows.")}
           ${fitComparison("Pilaster detail", "-detail", 237, "Vertical grooves in the original 48 × 48 crop.")}
         </div>
         <figcaption>
-          <p>${escapeHtml(detail.primitives.spectra)} <a href="./static/images/fit-spectra.png">View spectra with axes and scale</a>.</p>
-          <p>${escapeHtml(detail.primitives.reconstruction)}</p>
+          ${escapeHtml(detail.primitives.caption)} <a href="./static/images/fit-spectra.png">Spectra with axes and dB scale</a>
         </figcaption>
       </figure>
       <div class="section-copy">
-        <p>${escapeHtml(detail.primitives.protocol)}</p>
         <p>${escapeHtml(detail.primitives.result)}</p>
       </div>
     </section>
 
     <section class="project-section" id="results" aria-labelledby="results-heading">
-      <h2 class="title is-3" id="results-heading">Reconstruction quality at a fixed payload</h2>
+      <h2 class="title is-3" id="results-heading">Reconstruction quality</h2>
       <div class="section-copy">
         <p>${escapeHtml(detail.setup)}</p>
       </div>
@@ -180,7 +169,6 @@ export function renderPublicationPage({ site, publication }) {
       <p class="figure-note">${escapeHtml(detail.benchmarkNote)}</p>
       <div class="section-copy benchmark-discussion">
         <p>${escapeHtml(detail.result)}</p>
-        <p>${escapeHtml(detail.parameterNote)}</p>
       </div>
 
       <article class="result-block" aria-labelledby="payload-heading">
@@ -213,9 +201,8 @@ export function renderPublicationPage({ site, publication }) {
     </section>
 
     <section class="project-section" id="fitting" aria-labelledby="fitting-heading">
-      <h2 class="title is-3" id="fitting-heading">Cosine modulation and fitting time</h2>
+      <h2 class="title is-3" id="fitting-heading">Fitting and recovery</h2>
       <div class="section-copy">
-        <p>${escapeHtml(detail.modulation)}</p>
         <p>${escapeHtml(detail.timing)}</p>
       </div>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Results with a 30-second fitting budget">
@@ -229,20 +216,12 @@ export function renderPublicationPage({ site, publication }) {
           </tbody>
         </table>
       </div>
-      <p class="figure-note">Mean fitting time and simulated focal-plane PSNR over 10 CLIC and 10 DIV2K holograms. We counted bit errors after reload. The 200-source benchmark used the original GS implementation. <a href="${supplementPath}#page=12">Supplement 1, Tables S17–S19</a>.</p>
-      <div class="section-copy">
-        <p>${escapeHtml(detail.latency)}</p>
-      </div>
-    </section>
-
-    <section class="project-section" id="recovery" aria-labelledby="recovery-heading">
-      <h2 class="title is-3" id="recovery-heading">Message recovery and keyless detection</h2>
-      <div class="section-copy">
-          ${paragraphs(detail.recovery)}
+      <p class="figure-note">Means over 10 CLIC and 10 DIV2K holograms. Bit errors counted after reload. <a href="${supplementPath}#page=12">Tables S17–S19</a></p>
+      <div class="section-copy" id="recovery">
+        <p>${escapeHtml(detail.recovery)}</p>
       </div>
       <div class="project-resources">
-        <p><a href="${supplementPath}#page=7">Recovery and detection protocols</a> · <a href="${supplementPath}#page=11">Results by dataset</a></p>
-        ${contact ? `<p>Questions about this work? <a href="${escapeHtml(contact.href)}">Contact Jin-Hyeong Park</a>.</p>` : ""}
+        <a href="${supplementPath}#page=7">Recovery and detection protocols</a> · <a href="${supplementPath}#page=11">Results by dataset</a>${contact ? ` · <a href="${escapeHtml(contact.href)}">Contact Jin-Hyeong Park</a>` : ""}
       </div>
     </section>${detail.bibtex ? `
 
