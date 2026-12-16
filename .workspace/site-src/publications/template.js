@@ -10,9 +10,16 @@ export function renderPublicationPage({ site, publication }) {
   const affiliations = detail.affiliations.map((affiliation) =>
     `<span class="author-block"><sup>${escapeHtml(affiliation.id)}</sup>${escapeHtml(affiliation.name)}</span>`
   ).join(" ")
-  const resourceLinks = publication.links.filter((link) => link.label !== "project page").map((link) =>
-    `<a class="button is-rounded is-dark" href="../../${escapeHtml(link.href)}">${escapeHtml(link.label === "manuscript" ? "Manuscript" : "Supplement")} <span class="file-type">PDF</span></a>`
-  ).join("\n          ")
+  const resourceLinks = publication.links
+    .filter((link) => link.label !== "project page")
+    .map((link) => {
+      if (link.label === "DOI") {
+        return `<a class="button is-rounded is-dark" href="${escapeHtml(link.href)}">DOI</a>`
+      }
+      const label = link.label === "manuscript" ? "Manuscript" : "Supplement"
+      return `<a class="button is-rounded is-dark" href="../../${escapeHtml(link.href)}">${label} <span class="file-type">PDF</span></a>`
+    })
+    .join("\n          ")
   const steps = detail.steps.map((step) =>
     `<li><strong>${escapeHtml(step.title)}.</strong> ${escapeHtml(step.text)}</li>`
   ).join("\n              ")
@@ -27,8 +34,7 @@ export function renderPublicationPage({ site, publication }) {
 
   return renderDocument({
     head: `<meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  ${publication.unlisted ? '<meta name="robots" content="noindex, nofollow">' : ""}
+  <meta name="viewport" content="width=device-width, initial-scale=1">${publication.unlisted ? '\n  <meta name="robots" content="noindex, nofollow">' : ""}
   <meta name="description" content="${escapeHtml(detail.description)}">
   <title>${escapeHtml(publication.title)}</title>
   <link rel="icon" type="image/svg+xml" href="../../${escapeHtml(site.faviconPath)}">
