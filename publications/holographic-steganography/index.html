@@ -44,7 +44,7 @@
       <p class="project-summary">We fit each hologram once. A shared key lets us hide and recover messages in the saved Gabor parameters.</p>
       <dl class="research-highlights" aria-label="Key findings">
         <div><dt>Reconstruction PSNR vs. RoSteALS</dt><dd class="highlight-value">+2.23 dB</dd><dd class="highlight-context">100 bits · 200 holograms</dd></div>
-        <div><dt>Optimized GS vs. GaussianImage</dt><dd class="highlight-value">+4.97 dB</dd><dd class="highlight-context">30 s of fitting · 20 holograms · 100 bits</dd></div>
+        <div><dt>GS vs. GaussianImage</dt><dd class="highlight-value">+4.97 dB</dd><dd class="highlight-context">30 s of fitting · 20 holograms · 100 bits</dd></div>
         <div><dt>Messages recovered after reload</dt><dd class="highlight-value">4,500 / 4,500</dd><dd class="highlight-context">25–1,000 bits · three keys</dd></div>
       </dl>
       <figure>
@@ -219,7 +219,7 @@
     <section class="project-section" id="fitting" aria-labelledby="fitting-heading">
       <h2 class="title is-3" id="fitting-heading">Fitting and recovery</h2>
       <div class="section-copy">
-        <p>With 30 seconds to fit each hologram, optimized GS achieved higher PSNR than GaussianImage on 19 of 20 holograms.</p>
+        <p>With 30 seconds to fit each hologram, GS achieved higher PSNR than GaussianImage on 19 of 20 holograms.</p>
       </div>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Results with a 30-second fitting budget">
         <table class="benchmark-table timing-table">
@@ -228,7 +228,7 @@
             <tr><th scope="col">Method</th><th scope="col">Fit (s)</th><th scope="col">PSNR (dB)</th><th scope="col">Bit errors</th></tr>
           </thead>
           <tbody>
-              <tr class="our-result"><th scope="row">Optimized GS</th><td><strong>30.003</strong></td><td><strong>43.681</strong></td><td><strong>0 / 2,000</strong></td></tr>
+              <tr class="our-result"><th scope="row">GS</th><td><strong>30.003</strong></td><td><strong>43.681</strong></td><td><strong>0 / 2,000</strong></td></tr>
               <tr><th scope="row">GaussianImage</th><td>30.002</td><td>38.709</td><td>0 / 2,000</td></tr>
           </tbody>
         </table>

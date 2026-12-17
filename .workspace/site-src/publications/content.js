@@ -34,7 +34,7 @@ export const publications = [
       summary: "We fit each hologram once. A shared key lets us hide and recover messages in the saved Gabor parameters.",
       highlights: [
         { value: "+2.23 dB", label: "Reconstruction PSNR vs. RoSteALS", context: "100 bits · 200 holograms" },
-        { value: "+4.97 dB", label: "Optimized GS vs. GaussianImage", context: "30 s of fitting · 20 holograms · 100 bits" },
+        { value: "+4.97 dB", label: "GS vs. GaussianImage", context: "30 s of fitting · 20 holograms · 100 bits" },
         { value: "4,500 / 4,500", label: "Messages recovered after reload", context: "25–1,000 bits · three keys" },
       ],
       comparisonCaption: "Each panel shows the reconstruction above the diagonal and the stored phase below. Insets magnify the decimal point (100 bits, CLIC).",
@@ -70,10 +70,10 @@ export const publications = [
         caption: "Both captures used the same camera settings and a 67 ms exposure.",
       },
       timeBudgetRows: [
-        { method: "Optimized GS", values: ["30.003", "43.681", "0 / 2,000"], ours: true },
+        { method: "GS", values: ["30.003", "43.681", "0 / 2,000"], ours: true },
         { method: "GaussianImage", values: ["30.002", "38.709", "0 / 2,000"] },
       ],
-      timing: "With 30 seconds to fit each hologram, optimized GS achieved higher PSNR than GaussianImage on 19 of 20 holograms.",
+      timing: "With 30 seconds to fit each hologram, GS achieved higher PSNR than GaussianImage on 19 of 20 holograms.",
       recovery: "Recovery remained exact after reordering the primitives. At 100 and 1,000 bits, both keyless detectors we tested scored 0.500 ROC-AUC.",
       bibtex: `@article{10.1364:OL.619733,
   title     = {{Double-Phase Hologram Steganography using Keyed Gabor Splatting Representations}},
