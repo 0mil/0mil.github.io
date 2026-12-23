@@ -1,10 +1,10 @@
 ﻿export const site = {
   title: "Jin-Hyeong Park",
   description:
-    "Jin-Hyeong Park is a research intern at the Computational Light Laboratory, University College London, working with Prof. Kaan Akşit, with interests in perceptual graphics, inverse rendering, and neural 3D representations.",
+    "Jin-Hyeong Park is a research intern at the Computational Light Laboratory, University College London, working with Prof. Kaan Akşit, with interests in perceptual graphics, computational imaging and displays, holography, and neural and explicit representations.",
   faviconPath: "images/favicon.svg",
   profileImagePath: "images/profile_2026.png",
-  cvPath: "files/Jin-Hyeong%20Park,%20CV.pdf",
+  cvPath: "files/Jin-Hyeong-Park-CV.pdf",
   themeStorageKey: "jin-park-theme",
   ga4MeasurementId: "G-5MRH4Z117F",
   fontsUrl:
